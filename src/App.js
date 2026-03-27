@@ -1,25 +1,55 @@
-import logo from './logo.svg';
-import './App.css';
+import React from 'react'
+import { createBrowserRouter, RouterProvider } from "react-router-dom"
+import NavBar from './components/NavBar'
+import Home from './components/Home'
+import Paste from './components/Paste'
+import ViewPaste from './components/ViewPaste'
+import "./App.css"
 
-function App() {
+const router = createBrowserRouter([
+  {
+    path: "/",
+    element: (
+      <div>
+        <NavBar />
+        <Home />
+      </div>
+    ),
+  },
+  {
+    path: "/pastes",
+    element: (
+      <div>
+        <NavBar />
+        <Paste />
+      </div>
+    ),
+  },
+  {
+    path: "/paste/:id",
+    element: (
+      <div>
+        <NavBar />
+        <ViewPaste />
+      </div>
+    ),
+  },
+  {
+    path: "*",
+    element: (
+      <div className="flex items-center justify-center h-screen text-2xl font-semibold">
+        404 | Page Not Found 😢
+      </div>
+    ),
+  },
+]);
+
+const App = () => {
   return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
+    <div>
+      <RouterProvider router={router} />
     </div>
   );
-}
+};
 
 export default App;
